@@ -2,9 +2,9 @@ spring:
   application:
     name: apa-assessment
   datasource:
-    url: ${DB_URL:jdbc:mysql://localhost:3306/urlshortener?useUnicode=true&characterEncoding=utf8&connectionTimeZone=UTC}
-    username: root
-    password: loco
+    url: ${DB_URL:jdbc:mysql://localhost:${DB_PORT:3307}/urlshortener?useUnicode=true&characterEncoding=utf8&connectionTimeZone=UTC}
+    username: ${DB_USERNAME:shortener}
+    password: ${DB_PASSWORD:shortener}
   jpa:
     open-in-view: false
     hibernate:

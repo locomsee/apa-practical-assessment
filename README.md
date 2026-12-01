@@ -9,7 +9,7 @@ Spring Boot (Java 21) backend + Vue 3 (Vite) frontend scaffold.
 
 ## Run
 
-Database (MySQL 8 in Docker, published on localhost:3307 so it doesn't clash with a local MySQL on 3306; point the app at it with `DB_URL=jdbc:mysql://localhost:3307/urlshortener`):
+Database (MySQL 8 in Docker, published on localhost:3307 so it doesn't clash with a local MySQL on 3306; change with `DB_PORT`):
 ```bash
 docker compose up -d
 ```
