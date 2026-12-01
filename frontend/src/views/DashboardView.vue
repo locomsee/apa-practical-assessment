@@ -1,12 +1,30 @@
 <script setup>
 import { onMounted, ref } from 'vue'
 import { Activity, CircleAlert, CircleCheck } from 'lucide-vue-next'
-import { getHealth } from '@/services/api'
+import ShortenForm from '@/components/ShortenForm.vue'
+import UrlList from '@/components/UrlList.vue'
+import { getHealth, getUrls } from '@/services/api'
 
 const status = ref('loading')
 const errorMessage = ref('')
 
+const urls = ref([])
+const urlsLoading = ref(true)
+const urlsError = ref('')
+
+async function loadUrls() {
+  urlsError.value = ''
+  try {
+    urls.value = await getUrls()
+  } catch (error) {
+    urlsError.value = error.message
+  } finally {
+    urlsLoading.value = false
+  }
+}
+
 onMounted(async () => {
+  loadUrls()
   try {
     const health = await getHealth()
     status.value = health.status === 'UP' ? 'up' : 'down'
@@ -19,10 +37,12 @@ onMounted(async () => {
 
 <template>
   <section>
-    <h1>Dashboard</h1>
-    <p class="muted">Placeholder dashboard. Features will be added once requirements are provided.</p>
+    <h1>URL Shortener</h1>
 
-    <div class="card">
+    <ShortenForm @created="loadUrls" />
+    <UrlList :urls="urls" :loading="urlsLoading" :error-message="urlsError" />
+
+    <div class="card status-card">
       <h2><Activity :size="20" /> Backend status</h2>
       <p v-if="status === 'loading'" class="muted">Checking...</p>
       <p v-else-if="status === 'up'" class="status status--up">
@@ -42,6 +62,9 @@ onMounted(async () => {
   border-radius: 0.5rem;
   padding: 1rem 1.25rem;
   max-width: 28rem;
+}
+.status-card {
+  margin-top: 1.5rem;
 }
 .card h2 {
   display: flex;

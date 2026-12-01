@@ -1,11 +1,22 @@
 spring:
   application:
     name: apa-assessment
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/urlshortener?useUnicode=true&characterEncoding=utf8&connectionTimeZone=UTC}
+    username: root
+    password: loco
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    properties:
+      "[hibernate.jdbc.time_zone]": UTC
 
 server:
   port: 8080
 
 app:
+  base-url: ${APP_BASE_URL:http://localhost:8080}
   cors:
     allowed-origins: http://localhost:5173
 

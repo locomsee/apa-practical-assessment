@@ -16,4 +16,8 @@ api.interceptors.response.use(
 
 export const getHealth = () => api.get('/health').then((response) => response.data)
 
+export const createShortUrl = (url) => api.post('/urls', { url }).then((response) => response.data)
+
+export const getUrls = () => api.get('/urls').then((response) => response.data)
+
 export default api
